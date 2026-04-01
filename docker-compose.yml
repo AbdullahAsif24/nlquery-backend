@@ -1,0 +1,12 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: sqlmind-db
+    env_file:
+      - .env
+    environment:
+      POSTGRES_DB: sqlmind
+      POSTGRES_USER: ${SPRING_DATASOURCE_USERNAME}
+      POSTGRES_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+    ports:
+      - "5433:5432"
